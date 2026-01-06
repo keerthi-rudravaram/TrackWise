@@ -1,0 +1,88 @@
+:host {
+	display: block;
+}
+
+/* subtle pop for the modal */
+[role="dialog"] {
+	animation: pop 160ms cubic-bezier(.2,.9,.3,1);
+	transform-origin: center;
+}
+
+@keyframes pop {
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(.99);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+/* expense row hover focus */
+.expense-row {
+	transition: background-color 140ms ease, transform 140ms ease;
+}
+.expense-row:hover {
+	transform: translateY(-2px);
+}
+
+/* nicer thin scrollbar for the list */
+.expenses-list::-webkit-scrollbar {
+	width: 8px;
+}
+.expenses-list::-webkit-scrollbar-thumb {
+	background: rgba(255,255,255,0.06);
+	border-radius: 999px;
+}
+.expenses-list::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+/* make the modal buttons a little tighter on small screens */
+@media (max-width: 520px) {
+	.expense-row { padding-left: 0.75rem; padding-right: 0.75rem; }
+	[role="dialog"] { padding: 1rem; }
+}
+/* Modal panel: subtle gradient + glass look */
+.modal-panel {
+  background: linear-gradient(135deg, rgba(20,10,50,0.88) 0%, rgba(25,15,60,0.88) 100%);
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.02);
+  color: #ffffff;
+  backdrop-filter: blur(10px);
+}
+
+/* small rounded accent bar to echo the gradient */
+.modal-accent {
+  width: 96px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  box-shadow: 0 2px 8px rgba(99,102,241,0.12);
+  margin-left: 6px;
+}
+
+/* header tweaks inside modal */
+.modal-panel .text-lg { font-size: 1.125rem; }
+.modal-panel .text-sm { color: rgba(255,255,255,0.78); }
+
+/* adjust close button inside modal to be subtle glass */
+.modal-panel .h-9.w-9 {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(4px);
+}
+
+/* Delete button: keep prominent but softened with gradient */
+.modal-panel .bg-red-600 {
+  background: linear-gradient(90deg,#ef4444,#f97316);
+  box-shadow: 0 6px 20px rgba(249,115,22,0.12);
+}
+.modal-panel .bg-red-600:hover { transform: translateY(-1px); }
+
+/* Close button: subtle outline */
+.modal-panel .bg-white\/10 {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+}

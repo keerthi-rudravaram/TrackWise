@@ -1,0 +1,202 @@
+<!-- dashboard.component.html -->
+<div class="min-h-screen bg-slate-900 text-slate-100">
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight">
+          Expense Dashboard
+        </h1>
+        <p class="text-sm text-slate-400 mt-1">
+          AI-powered overview of your spending from saved expenses.
+        </p>
+      </div>
+
+      <a
+        routerLink="/add-expense"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-green-500 text-slate-900 font-semibold hover:bg-green-400 transition"
+      >
+        + Add Expense
+      </a>
+    </div>
+
+    <!-- Loading / Error states -->
+    <div *ngIf="loading" class="mb-4">
+      <div class="flex items-center gap-3 text-sm text-slate-300">
+        <span class="w-4 h-4 rounded-full border-2 border-slate-500 border-t-transparent animate-spin"></span>
+        Fetching AI analysis...
+      </div>
+    </div>
+
+    <div *ngIf="error" class="mb-4">
+      <div class="rounded-xl bg-red-500/10 border border-red-500/40 px-4 py-3 text-sm text-red-200">
+        {{ error }}
+      </div>
+    </div>
+
+    <div *ngIf="!hasData && !loading" class="mt-10">
+      <div class="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-10 text-center">
+        <p class="text-lg font-medium mb-2">
+          No expenses found in local storage.
+        </p>
+        <p class="text-sm text-slate-400 mb-6">
+          Add a few expenses first, then come back here to see AI-powered insights and charts.
+        </p>
+        <a
+          routerLink="/add-expense"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-500 text-slate-900 font-semibold hover:bg-blue-400 transition"
+        >
+          Add your first expense
+        </a>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <ng-container *ngIf="hasData && analysis">
+      <!-- Top stats -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="rounded-2xl bg-slate-800/80 border border-slate-700 px-4 py-4">
+          <p class="text-xs uppercase tracking-wide text-slate-400 mb-1">
+            Total Spent
+          </p>
+          <p class="text-2xl font-semibold">
+            ₹{{ analysis.totalSpent | number : '1.0-0' }}
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-800/80 border border-slate-700 px-4 py-4">
+          <p class="text-xs uppercase tracking-wide text-slate-400 mb-1">
+            Average per Day
+          </p>
+          <p class="text-2xl font-semibold">
+            ₹{{ analysis.averagePerDay | number : '1.0-0' }}
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-800/80 border border-slate-700 px-4 py-4">
+          <p class="text-xs uppercase tracking-wide text-slate-400 mb-1">
+            Top Category
+          </p>
+          <p class="text-2xl font-semibold">
+            {{ analysis.biggestCategory }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Charts + AI summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        <!-- Category chart -->
+        <div class="lg:col-span-2 rounded-2xl bg-slate-800/80 border border-slate-700 p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-semibold">Spending by Category</h2>
+            <span class="text-xs text-slate-400">
+              AI aggregated
+            </span>
+          </div>
+          <div class="h-64">
+            <canvas #categoryChartCanvas></canvas>
+          </div>
+
+          <div class="mt-4 grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
+            <div
+              *ngFor="let c of analysis.byCategory"
+              class="flex items-center justify-between rounded-xl bg-slate-900/60 px-3 py-2"
+            >
+              <span class="truncate">{{ c.category }}</span>
+              <span class="font-semibold">
+                ₹{{ c.total | number : '1.0-0' }}
+                <span class="text-[10px] text-slate-400">
+                  ({{ c.percentage | number : '1.0-1' }}%)
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI summary + tips -->
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-slate-800/80 border border-slate-700 p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <span
+                class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-blue-500/20 text-xs"
+              >
+                🤖
+              </span>
+              <h2 class="text-sm font-semibold">
+                AI Summary
+              </h2>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              {{ analysis.summary }}
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-slate-800/80 border border-slate-700 p-4">
+            <h2 class="text-sm font-semibold mb-2">
+              Smart savings tips
+            </h2>
+            <ul class="list-disc list-inside space-y-1 text-xs text-slate-200">
+              <li *ngFor="let tip of analysis.savingsTips">
+                {{ tip }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly trend -->
+      <div class="rounded-2xl bg-slate-800/80 border border-slate-700 p-4 mb-8">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-semibold">Monthly Trend</h2>
+          <span class="text-xs text-slate-400">
+            Track how spending changes over time
+          </span>
+        </div>
+        <div class="h-64">
+          <canvas #monthlyChartCanvas></canvas>
+        </div>
+      </div>
+
+      <!-- Raw expense list (optional but useful) -->
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-semibold">Recent expenses</h2>
+          <span class="text-xs text-slate-500">
+            (from localStorage)
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-xs">
+            <thead class="border-b border-slate-700 text-slate-400">
+              <tr>
+                <th class="text-left py-2 pr-4">Date</th>
+                <th class="text-left py-2 pr-4">Name</th>
+                <th class="text-left py-2 pr-4">Category</th>
+                <th class="text-right py-2">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="let e of expenses"
+                class="border-b border-slate-800/60 last:border-0"
+              >
+                <td class="py-2 pr-4 text-slate-300">
+                  {{ e.date }}
+                </td>
+                <td class="py-2 pr-4">
+                  {{ e.name }}
+                </td>
+                <td class="py-2 pr-4 text-slate-400">
+                  {{ e.category }}
+                </td>
+                <td class="py-2 text-right font-semibold">
+                  ₹{{ e.amount | number : '1.0-0' }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

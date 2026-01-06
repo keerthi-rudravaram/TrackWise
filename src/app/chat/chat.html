@@ -1,0 +1,68 @@
+<div
+  class="min-h-screen flex items-center justify-center p-6 bg-gradient-to-r from-[#05024D] via-[#06055E] to-[#5C5CBF]"
+>
+  <div
+    class="w-full max-w-2xl bg-white/10 backdrop-blur-md rounded-2xl p-6 md:p-8 text-white shadow-xl border border-white/20"
+  >
+    <h2 class="text-2xl font-bold mb-2">AI Expense Parser</h2>
+    <p class="text-sm text-white/70 mb-6">
+      Type something like
+      <span class="italic">"Metro 4000 on 17/12/2025"</span> and I’ll turn it
+      into a structured expense.
+    </p>
+
+    <!-- Result -->
+    @if (result) {
+      <div class="mb-4 rounded-xl bg-black/30 border border-white/20 p-4">
+        <p class="text-xs uppercase tracking-wide text-white/60 mb-2">
+          Parsed Result
+        </p>
+
+        <pre class="text-sm whitespace-pre-wrap">
+{{ result | json }}
+        </pre>
+
+        <button
+          (click)="save()"
+          class="px-4 py-2 rounded-full bg-white text-[#05024D] mt-3 font-semibold shadow hover:scale-105 transition"
+        >
+          Save Expense
+        </button>
+      </div>
+    }
+
+    <!-- Error -->
+    @if (error) {
+      <div class="text-red-300 text-sm mb-3">
+        {{ error }}
+      </div>
+    }
+
+    <!-- Input -->
+    <label class="text-sm text-white/80">Expense sentence</label>
+
+    <textarea
+      [(ngModel)]="sentence"
+      class="w-full p-3 mt-1 rounded-xl text-black bg-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/60"
+      rows="3"
+    ></textarea>
+
+    <!-- Actions -->
+    <div class="flex justify-end gap-3 mt-4">
+      <button
+        type="button"
+        (click)="clear()"
+        class="px-4 py-2 rounded-full border border-white/40 text-white/80 hover:bg-white/10 text-sm transition"
+      >
+        Clear
+      </button>
+
+      <button
+        (click)="process()"
+        class="px-5 py-2 bg-white text-[#05024D] rounded-full font-semibold shadow hover:scale-105 transition"
+      >
+        Process
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,108 @@
+<div
+  class="min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-r from-[#05024D] via-[#06055E] to-[#5C5CBF]"
+>
+  <div class="w-full max-w-lg">
+    <div
+      class="w-full bg-white/10 backdrop-blur-md rounded-2xl p-8 text-white shadow-xl border border-white/20"
+    >
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-xl font-bold">Add Expense</h2>
+      <button class="text-white text-xl hover:bg-white/10 rounded-full px-2" (click)="onCancel()">
+        ✕
+      </button>
+    </div>
+
+    <form #expenseForm="ngForm" (ngSubmit)="onSubmit(expenseForm)">
+      <!-- Name -->
+      <div class="mb-4">
+        <label class="text-sm">Name<span class="text-red-300">*</span></label>
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="expense.name"
+          required
+          class="w-full p-3 rounded-lg bg-white/20 border border-white/30 mt-1 text-white transition focus:border-white/50 focus:bg-white/25 focus:outline-none"
+        />
+      </div>
+
+      <!-- Category -->
+      <select
+        name="category"
+        [(ngModel)]="expense.category"
+        required
+        class="w-full p-3 rounded-lg bg-white/20 border border-white/30 mt-1 text-white transition focus:border-white/50 focus:bg-white/25 focus:outline-none"
+      >
+        <option value="" disabled>Select category</option>
+
+        @for (c of categories; track c) {
+        <option class="text-black" [value]="c">{{ c }}</option>
+        }
+      </select>
+
+      <!-- Amount + Date -->
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="text-sm">Amount<span class="text-red-300">*</span></label>
+          <input
+            type="number"
+            name="amount"
+            [(ngModel)]="expense.amount"
+            required
+            class="w-full p-3 rounded-lg bg-white/20 border border-white/30 mt-1 text-white transition focus:border-white/50 focus:bg-white/25 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label class="text-sm">Date<span class="text-red-300">*</span></label>
+          <input
+            type="date"
+            name="date"
+            [(ngModel)]="expense.date"
+            required
+            class="w-full p-3 rounded-lg bg-white/20 border border-white/30 mt-1 text-white transition focus:border-white/50 focus:bg-white/25 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="mb-4">
+        <label class="text-sm">Notes</label>
+        <textarea
+          name="notes"
+          rows="3"
+          [(ngModel)]="expense.notes"
+          class="w-full p-3 rounded-lg bg-white/20 border border-white/30 mt-1 text-white transition focus:border-white/50 focus:bg-white/25 focus:outline-none"
+        ></textarea>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex justify-end gap-3 mt-6">
+        <button
+          type="button"
+          (click)="onCancel()"
+          class="px-5 py-2 rounded-full border border-white/40 text-white hover:bg-white/10 transition"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          [disabled]="expenseForm.invalid"
+          class="px-6 py-2 rounded-full bg-white text-[#05024D] font-semibold shadow hover:scale-105 hover:bg-white/50 transition disabled:opacity-50"
+        >
+          Save Expense
+        </button>
+      </div>
+    </form>
+    </div>
+
+    <button
+      type="button"
+      (click)="onAiAddExpense()"
+      class="mt-6 w-full px-6 py-3 rounded-full bg-purple-600/15 border-2 border-white/40 text-white font-semibold shadow transition hover:bg-purple-600/25 hover:border-white/60 hover:-translate-y-0.5 active:translate-y-0"
+    >
+      ✨ AI Add Expense
+    </button>
+  </div>
+</div>
